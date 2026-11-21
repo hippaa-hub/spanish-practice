@@ -1,4 +1,4 @@
-import { getItem, getNode, getSentence, unitOf, units } from '../content';
+import { allItems, getItem, getNode, getSentence, unitOf, units } from '../content';
 import type { Item, Sentence, Unit } from '../content/types';
 import { dueItems, strength } from './memory';
 import { makeRng, type Rng } from './rng';
@@ -19,15 +19,22 @@ const family = (icon: string) => (icon.startsWith('num:') ? 'num' : icon);
 const teach = (item: Item): Exercise => ({ kind: 'teach', key: `teach-${item.id}`, itemIds: [item.id], itemId: item.id });
 
 /**
- * Tap the picture for the word. Only for items with a picture of their own:
- * a verb form, or a phrase whose icon is the generic "?", is asked by ear
- * instead, and the three wrong pictures must all look different.
+ * Tap the picture for the word. Only for items with a picture of their own; everything else is asked by ear
+ * (listen and pick) instead, and the three wrong pictures must all look different.
  */
+/**
+ * Pictures that stand for an idea rather than a thing. "Smart clothes" and "that's me!" both show a girl,
+ * "kind" and "special" both show a heart: nobody can tell those apart from the picture (Jenia, 22 Nov).
+ * So a word is only asked by picture when its picture belongs to it alone, across the whole course.
+ */
+const iconOwners = new Map<string, number>();
+for (const i of allItems()) if (i.icon) iconOwners.set(i.icon, (iconOwners.get(i.icon) ?? 0) + 1);
+const hasOwnPicture = (i: Item): boolean =>
+  Boolean(i.icon) && i.icon !== 'question' && i.kind !== 'verbform' && (iconOwners.get(i.icon!) ?? 0) === 1;
+
 const pickImage = (item: Item, unit: Unit, rng: Rng): Exercise | null => {
-  if (!item.icon || item.icon === 'question' || item.kind === 'verbform') return null;
-  const usable = unit.items.filter(
-    (i) => i.id !== item.id && i.icon && i.icon !== 'question' && i.icon !== item.icon && i.kind !== 'verbform',
-  );
+  if (!hasOwnPicture(item)) return null;
+  const usable = unit.items.filter((i) => i.id !== item.id && hasOwnPicture(i) && i.icon !== item.icon);
   const sameFamily = usable.filter((i) => family(i.icon!) === family(item.icon!));
   const sameKind = usable.filter((i) => i.kind === item.kind);
   const pool = sameFamily.length >= 3 ? sameFamily : sameKind.length >= 3 ? sameKind : usable;

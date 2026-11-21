@@ -73,6 +73,9 @@ describe('picture exercises', () => {
             expect(icons.every(Boolean), `${e.key} has an option with no picture`).toBe(true);
             expect(icons.includes('question'), `${e.key} uses the generic ? picture`).toBe(false);
             expect(new Set(icons).size, `${e.key} shows the same picture twice`).toBe(icons.length);
+            // Every picture on offer belongs to one word only, so the right one can actually be recognised.
+            const all = units.flatMap((u) => u.items);
+            for (const icon of icons) expect(all.filter((i) => i.icon === icon).length, `${e.key}: picture ${icon} stands for several words`).toBe(1);
             const kinds = e.options.map((id) => units.flatMap((u) => u.items).find((i) => i.id === id)?.kind);
             expect(kinds.includes('verbform'), `${e.key} asks for a picture of a verb form`).toBe(false);
           }
