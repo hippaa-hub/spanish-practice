@@ -20,6 +20,14 @@ import type { Unit } from './types';
  * "es …" lines (personality), and two "Mi personaje es especial / diferente
  * porque …" sentences. Lessons "Mi personaje", "Su ropa y su estilo" and "¿Por qué es especial?"
  * use the words she wrote. No teacher sheet was posted.
+ *
+ * 4 Dec homework (task 49836612, from Adele's own submitted pages on
+ * ManageBac): a family of five — Carlos, Laura, Elena, Sofía, Diego. Who is
+ * who (el padre, la madre, la abuela, la hija, el hijo, el hermano de …),
+ * hair and eyes (pelo largo / corto, castaño / rubio / negro, ojos verdes /
+ * cafés) and character (tranquila, muy amable, la persona más divertida de la
+ * familia). Lessons "Mi familia", "¿Cómo son?" use her words, spelled
+ * correctly. No teacher sheet was posted.
  */
 export const unit9: Unit = {
   id: 'u9',
@@ -65,6 +73,21 @@ export const unit9: Unit = {
     { id: 'q.especial', es: 'especial', en: 'special', kind: 'word', icon: 'heart' },
     { id: 'q.diferente', es: 'diferente', en: 'different', kind: 'word', icon: 'lightbulb' },
     { id: 'q.unico', es: 'un estilo único', en: 'a unique style', kind: 'phrase', icon: 'palette' },
+    // a family (her 4 Dec homework)
+    { id: 'q.familia', es: 'la familia', en: 'the family', kind: 'word', icon: 'family' },
+    { id: 'q.padre', es: 'el padre', en: 'the father', kind: 'word', icon: 'father' },
+    { id: 'q.madre', es: 'la madre', en: 'the mother', kind: 'word', icon: 'mother' },
+    { id: 'q.abuela', es: 'la abuela', en: 'the grandmother', kind: 'word', icon: 'grandparents', alt: ['el abuelo'], note: 'Grandfather is el abuelo.' },
+    { id: 'q.hija', es: 'la hija', en: 'the daughter', kind: 'word', icon: 'girl' },
+    { id: 'q.hijo', es: 'el hijo', en: 'the son', kind: 'word', icon: 'boy' },
+    { id: 'q.hermanode', es: 'el hermano de …', en: 'the brother of …', kind: 'phrase', icon: 'boy', note: 'Spanish says "the brother of Sofía": el hermano de Sofía = Sofía’s brother.' },
+    { id: 'q.pelocorto', es: 'el pelo corto', en: 'short hair', kind: 'phrase', icon: 'shorthair' },
+    { id: 'q.pelocastano', es: 'el pelo castaño', en: 'brown hair', kind: 'phrase', icon: 'longhair' },
+    { id: 'q.pelorubio', es: 'el pelo rubio', en: 'blond hair', kind: 'phrase', icon: 'longhair' },
+    { id: 'q.ojosverdes', es: 'los ojos verdes', en: 'green eyes', kind: 'phrase', icon: 'eyes' },
+    { id: 'q.ojoscafes', es: 'los ojos cafés', en: 'brown eyes', kind: 'phrase', icon: 'eyes', alt: ['los ojos marrones'], note: 'Cafés and marrones both mean brown for eyes.' },
+    { id: 'q.tranquila', es: 'tranquila', en: 'calm (for a girl)', kind: 'word', icon: 'cloud', alt: ['tranquilo'], note: 'A boy is tranquilo, a girl is tranquila.' },
+    { id: 'q.masdivertida', es: 'la persona más divertida', en: 'the funniest person', kind: 'phrase', icon: 'thumbsup' },
     { id: 'q.asisoy', es: '¡así soy yo!', en: 'that is me!', kind: 'phrase', icon: 'girl' },
   ],
   sentences: [
@@ -106,6 +129,26 @@ export const unit9: Unit = {
     { id: 'u9.cg3', es: 'Tiene los ojos ___.', en: 'She has brown eyes.', items: ['q.ojosmarrones'], gap: { answer: 'marrones', options: ['marrones', 'liso', 'elegante'] } },
     { id: 'u9.cg4', es: 'Mi personaje es especial ___ es divertida.', en: 'My character is special because she is fun.', items: ['g.porque'], gap: { answer: 'porque', options: ['porque', '¿por qué?', 'pero'] } },
 
+    // a family — the sentences from her 4 Dec homework
+    { id: 'u9.f1', es: 'Carlos es el padre de Sofía.', en: 'Carlos is Sofía’s father.', items: ['q.padre'] },
+    { id: 'u9.f2', es: 'Laura es la madre de Diego.', en: 'Laura is Diego’s mother.', items: ['q.madre'] },
+    { id: 'u9.f3', es: 'Elena es la abuela de Sofía.', en: 'Elena is Sofía’s grandmother.', items: ['q.abuela'] },
+    { id: 'u9.f4', es: 'Diego es el hermano de Sofía.', en: 'Diego is Sofía’s brother.', items: ['q.hermanode'] },
+    { id: 'u9.f5', es: 'Sofía es la hija de Carlos. Diego es el hijo.', en: 'Sofía is Carlos’s daughter. Diego is the son.', items: ['q.hija', 'q.hijo'] },
+    { id: 'u9.fg1', es: 'Laura es la ___ de Diego.', en: 'Laura is Diego’s mother.', items: ['q.madre'], gap: { answer: 'madre', options: ['madre', 'padre', 'hija'] } },
+    { id: 'u9.fg2', es: 'Carlos es el padre ___ Sofía.', en: 'Carlos is Sofía’s father.', items: ['q.hermanode'], gap: { answer: 'de', options: ['de', 'es', 'y'] } },
+    { id: 'u9.fg3', es: 'Elena es la ___ de Sofía.', en: 'Elena is Sofía’s grandmother.', items: ['q.abuela'], gap: { answer: 'abuela', options: ['abuela', 'madre', 'hermana'] } },
+    { id: 'u9.d1', es: 'Carlos tiene el pelo castaño. Tiene los ojos verdes.', en: 'Carlos has brown hair. He has green eyes.', items: ['q.pelocastano', 'q.ojosverdes'] },
+    { id: 'u9.d2', es: 'Laura tiene el pelo largo y rubio.', en: 'Laura has long blond hair.', items: ['q.pelorubio', 'q.pelolargo'] },
+    { id: 'u9.d3', es: 'Sofía tiene el pelo largo y castaño. Tiene los ojos cafés.', en: 'Sofía has long brown hair. She has brown eyes.', items: ['q.pelocastano', 'q.ojoscafes'] },
+    { id: 'u9.d4', es: 'Diego tiene el pelo corto y negro.', en: 'Diego has short black hair.', items: ['q.pelocorto', 'q.pelonegro'] },
+    { id: 'u9.d5', es: 'Laura y Sofía tienen el pelo largo.', en: 'Laura and Sofía have long hair.', items: ['q.pelolargo', 'v.tienen'] },
+    { id: 'u9.d6', es: 'Carlos es la persona más divertida de la familia.', en: 'Carlos is the funniest person in the family.', items: ['q.masdivertida', 'q.familia'] },
+    { id: 'u9.d7', es: 'Elena es amable y tranquila.', en: 'Elena is kind and calm.', items: ['q.tranquila', 'q.amable'] },
+    { id: 'u9.dg1', es: 'Diego tiene el pelo ___ y negro.', en: 'Diego has short black hair.', items: ['q.pelocorto'], gap: { answer: 'corto', options: ['corto', 'verdes', 'tranquila'] } },
+    { id: 'u9.dg2', es: 'Laura y Sofía ___ el pelo largo.', en: 'Laura and Sofía have long hair.', items: ['v.tienen'], gap: { answer: 'tienen', options: ['tienen', 'tiene', 'son'], hint: 'tener' } },
+    { id: 'u9.dg3', es: 'Carlos tiene los ojos ___.', en: 'Carlos has green eyes.', items: ['q.ojosverdes'], gap: { answer: 'verdes', options: ['verdes', 'corto', 'castaño'] } },
+
     { id: 'u9.g1', es: '¿___ eres? Soy Adele.', en: 'Who are you? I am Adele.', items: ['q.quieneres'], gap: { answer: 'Quién', options: ['Quién', 'Qué', 'Cómo'] } },
     { id: 'u9.g2', es: '¿___ es? Es mi mochila.', en: 'What is it? It is my backpack.', items: ['q.quees'], gap: { answer: 'Qué', options: ['Qué', 'Quién', 'Dónde'] } },
     { id: 'u9.g3', es: '¿___ es ella? Es Lucía.', en: 'Who is she? It is Lucía.', items: ['q.quienes'], gap: { answer: 'Quién', options: ['Quién', 'Qué', 'Cuándo'] } },
@@ -120,6 +163,7 @@ export const unit9: Unit = {
     { id: 'u9.q4', es: '¿Cómo eres?', en: 'What are you like?', starts: ['soy'], example: 'Soy inteligente y amable. También soy divertida.', items: ['q.inteligente'] },
     { id: 'u9.q5', es: '¿Cómo es tu personaje?', en: 'What is your character like?', starts: ['es', 'tiene', 'mi personaje'], example: 'Tiene el pelo largo y negro. Es inteligente y amable.', items: ['q.personaje'] },
     { id: 'u9.q6', es: '¿Por qué es especial tu personaje?', en: 'Why is your character special?', starts: ['es especial', 'mi personaje', 'porque'], example: 'Mi personaje es especial porque es inteligente y divertida.', items: ['q.especial'] },
+    { id: 'u9.q7', es: '¿Cómo es tu familia?', en: 'What is your family like?', starts: ['mi', 'tengo', 'es', 'son'], example: 'Mi madre tiene el pelo largo y castaño. Es amable y tranquila.', items: ['q.familia'] },
     { id: 'u9.q3', es: '¿Tienes hermanos?', en: 'Do you have brothers or sisters?', starts: ['sí', 'si', 'no', 'tengo'], example: 'Sí, tengo un hermano.', items: ['w.hermano'] },
   ],
   nodes: [
@@ -130,6 +174,10 @@ export const unit9: Unit = {
     { id: 'u9.n5', title: 'Mi personaje', teaches: ['q.personaje', 'q.pelolargo', 'q.pelonegro', 'q.peloliso', 'q.ojosmarrones'], sentences: ['u9.c1', 'u9.c2', 'u9.c3', 'u9.cg1', 'u9.cg3'], questions: ['u9.q5'] },
     { id: 'u9.n5b', title: 'Su ropa y su estilo', teaches: ['q.ropaelegante', 'q.chaquetanegra', 'q.estilo'], sentences: ['u9.c4', 'u9.c5', 'u9.c2', 'u9.c3', 'u9.cg1'], questions: ['u9.q5'] },
     { id: 'u9.n6', title: '¿Por qué es especial?', teaches: ['q.trabajadora', 'q.segura', 'q.independiente', 'q.especial', 'q.diferente', 'q.unico'], sentences: ['u9.c6', 'u9.c7', 'u9.c8', 'u9.c9', 'u9.cg2', 'u9.cg4'], questions: ['u9.q5', 'u9.q6'] },
+    { id: 'u9.n7', title: 'Mi familia', teaches: ['q.familia', 'q.padre', 'q.madre', 'q.abuela'], sentences: ['u9.f1', 'u9.f2', 'u9.f3', 'u9.fg1', 'u9.fg3'], questions: ['u9.q3'] },
+    { id: 'u9.n7b', title: 'El hermano de Sofía', teaches: ['q.hija', 'q.hijo', 'q.hermanode'], sentences: ['u9.f4', 'u9.f5', 'u9.fg2', 'u9.f1', 'u9.f2'], questions: ['u9.q3'] },
+    { id: 'u9.n8', title: '¿Cómo son?', teaches: ['q.pelocorto', 'q.pelocastano', 'q.pelorubio', 'q.ojosverdes', 'q.ojoscafes'], sentences: ['u9.d1', 'u9.d2', 'u9.d3', 'u9.d4', 'u9.d5', 'u9.dg1', 'u9.dg2', 'u9.dg3'], questions: ['u9.q7'] },
+    { id: 'u9.n8b', title: 'Mi familia es especial', teaches: ['q.tranquila', 'q.masdivertida'], sentences: ['u9.d6', 'u9.d7', 'u9.d1', 'u9.d4', 'u9.f4'], questions: ['u9.q7'] },
     { id: 'u9.story', title: 'Historia: Petra y Jean', kind: 'story', story: 'st.petra', teaches: [] },
     {
       id: 'u9.check', title: 'Unit Check: Mi iceberg', kind: 'check', write: 'w.iceberg', teaches: [],
