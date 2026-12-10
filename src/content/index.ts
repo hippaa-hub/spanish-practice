@@ -35,7 +35,13 @@ export type SchoolTest = { date: string; title: string; units: string[]; topics:
  * Her next Spanish test. When it is set and the date has not passed, a
  * "Test prep" card appears in Práctica. Set it to null when there is none.
  */
-export const nextTest: SchoolTest | null = null;
+export const nextTest: SchoolTest | null = {
+  date: '2026-12-11',
+  title: 'Formative test (Unit 2 ¿Quién eres?)',
+  // ManageBac gives only the title; Unit 2 in class is unit u9 here.
+  units: ['u9'],
+  topics: 'Unit 2 ¿Quién eres?: family, how people look, what they are like (no topic list from the teacher)',
+};
 
 /** Tests she has already had — an example of the format, and a record. */
 export const pastTests: SchoolTest[] = [
@@ -44,6 +50,12 @@ export const pastTests: SchoolTest[] = [
     title: 'Reading test (Criterion B)',
     units: ['u1', 'u3', 'u4', 'u7', 'u8'],
     topics: 'school supplies, subjects, tener / ser / hablar / vivir, pronouns, basic phrases',
+  },
+  {
+    date: '2026-12-08',
+    title: 'Formative test (Unit 2 ¿Quién eres?)',
+    units: ['u9'],
+    topics: 'title only on ManageBac, not assessed yet',
   },
 ];
 
