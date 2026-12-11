@@ -36,7 +36,7 @@ export type SchoolTest = { date: string; title: string; units: string[]; topics:
  * "Test prep" card appears in Práctica. Set it to null when there is none.
  */
 export const nextTest: SchoolTest | null = {
-  date: '2026-12-11',
+  date: '2026-12-14',
   title: 'Formative test (Unit 2 ¿Quién eres?)',
   // ManageBac gives only the title; Unit 2 in class is unit u9 here.
   units: ['u9'],
